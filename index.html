@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="武汉大学陈洁教授的个人简介、密码学研究论文与科研项目。">
+  <title>陈洁 Jie Chen | 武汉大学</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b2934;
+      --muted: #4c5e68;
+      --accent: #145c72;
+      --line: #cedbdf;
+      --pale: #f0f5f6;
+      --sidebar: 12.5rem;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.25rem; }
+    body {
+      margin: 0;
+      border-top: 0.3rem solid var(--accent);
+      background: #fff;
+      color: var(--ink);
+      font: 1rem/1.75 "Open Sans", "Microsoft YaHei", "PingFang SC", Helvetica, Arial, sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: 0.19em; }
+    a:hover { text-decoration-thickness: 0.13em; }
+    :focus-visible { outline: 0.16rem solid var(--accent); outline-offset: 0.22rem; }
+    .wrap { width: min(66rem, calc(100% - 4rem)); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -8rem; padding: 0.5rem 1rem; background: white; }
+    .skip:focus { top: 0.5rem; z-index: 1; }
+    .masthead {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem 2rem;
+      padding-block: 2.15rem 1.55rem; border-bottom: 1px solid var(--line);
+    }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0.8rem; line-height: 1.15; font-size: clamp(2.5rem, 5vw, 3.35rem); }
+    h1 span { font: italic normal 0.67em/1.1 "STIX Two Text", Georgia, serif; color: var(--accent); }
+    .main-nav { display: flex; flex-wrap: wrap; column-gap: clamp(1rem, 2.5vw, 2rem); }
+    .main-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.94rem; }
+    nav a { text-decoration: none; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; }
+    main > section { padding-block: 2.1rem 2.6rem; border-bottom: 1px solid var(--line); }
+    main > section:last-child { border: 0; }
+    h2 { font-size: clamp(1.5rem, 3vw, 1.85rem); line-height: 1.35; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
+    .section-head a { font-size: 0.94rem; }
+    .columns { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+    .portrait { display: block; width: 100%; height: auto; padding: 0.25rem; border: 1px solid var(--line); }
+    .identity-text { padding-top: 0.8rem; }
+    .identity-text strong { font-size: 1.08rem; }
+    .identity-text p { margin-top: 0.12rem; }
+    .address { color: var(--muted); font-size: 0.92rem; overflow-wrap: anywhere; }
+    .bio { line-height: 1.85; overflow-wrap: break-word; }
+    .bio > p + p { margin-top: 0.72rem; }
+    .english-bio { margin-top: 1.2rem; }
+    .english-bio h3 { font-size: 1.05rem; line-height: 1.5; }
+    .english-bio p { margin-top: 0.4rem; color: var(--muted); line-height: 1.6; }
+    .paper-nav { position: sticky; top: 1rem; border-block: 1px solid var(--line); }
+    .paper-nav a { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 0.15rem; }
+    .paper-nav a + a { border-top: 1px solid var(--line); }
+    .count { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+    .paper-group { scroll-margin-top: 0.6rem; }
+    .paper-group + .paper-group { margin-top: 2.3rem; }
+    .paper-group h3 { color: var(--accent); font-size: 1.26rem; line-height: 1.45; padding-bottom: 0.5rem; border-bottom: 1.5px solid var(--accent); }
+    .basis { margin: 0.65rem 0 0.1rem; font-size: 0.9rem; color: var(--muted); }
+    .basis a { white-space: nowrap; }
+    .papers { list-style: none; margin: 0; padding: 0; }
+    .paper { display: grid; grid-template-columns: 3.15rem minmax(0, 1fr); column-gap: 0.7rem; padding: 0.85rem 0; }
+    .paper + .paper { border-top: 1px solid #e2e9eb; }
+    .year { color: var(--accent); font-size: 0.94rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .citation { overflow-wrap: anywhere; }
+    .paper-title { font-weight: 650; line-height: 1.42; font-size: 1.06rem; }
+    .authors { line-height: 1.5; margin-top: 0.25rem; }
+    .role { color: var(--muted); font-size: 0.9em; white-space: nowrap; }
+    .venue { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.12rem 0.75rem; margin-top: 0.23rem; font-size: 0.93rem; line-height: 1.45; color: var(--muted); }
+    .venue cite { font-style: normal; }
+    .doi { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .rank { color: var(--accent); }
+    .project-table { width: 100%; border-collapse: collapse; line-height: 1.55; }
+    .project-table th, .project-table td { padding: 0.8rem 1rem 0.8rem 0; text-align: left; vertical-align: top; }
+    .project-table thead { border-bottom: 1.5px solid var(--accent); color: var(--accent); font-size: 0.94rem; }
+    .project-table thead th:first-child { width: 9rem; }
+    .project-table thead th:last-child { width: 16rem; }
+    .project-table tbody tr + tr { border-top: 1px solid var(--line); }
+    .project-table tbody th { font-weight: 600; }
+    .project-table .year { white-space: nowrap; }
+    .project-table tbody td:last-child { color: var(--muted); }
+    .project-type { white-space: nowrap; }
+    @media (max-width: 49rem) {
+      :root { --sidebar: 10rem; }
+      .wrap { width: calc(100% - 2.5rem); }
+      .papers-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .paper-nav { position: static; display: flex; flex-wrap: wrap; gap: 0.1rem 1.2rem; }
+      .paper-nav a + a { border: none; }
+    }
+    @media (max-width: 38rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .masthead { padding-block: 1.25rem 0.55rem; gap: 0.35rem 1rem; }
+      h1 { width: 100%; }
+      main > section { padding-block: 1.5rem 1.75rem; }
+      .profile-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+      .identity { display: grid; grid-template-columns: minmax(5rem, 7rem) minmax(0, 1fr); gap: 1rem; align-items: center; }
+      .identity-text { padding: 0; }
+      .section-head { margin-bottom: 0.9rem; }
+      .paper { grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.4rem; }
+      .project-table, .project-table tbody { display: block; }
+      .project-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .project-table tbody tr { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.15rem 0.85rem; padding: 0.75rem 0; }
+      .project-table tbody th, .project-table tbody td { padding: 0; }
+      .project-table tbody td:last-child { grid-column: 2; font-size: 0.94rem; }
+    }
+    @media print {
+      body { border: 0; font-size: 10pt; }
+      .wrap { width: 100%; }
+      nav, .skip { display: none; }
+      .masthead { padding: 0 0 0.7rem; }
+      .papers-layout { display: block; }
+      .paper, .project-table tr { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#profile">跳至正文</a>
+  <header class="masthead wrap">
+    <h1>陈洁 <span lang="en">Jie Chen</span></h1>
+    <nav class="main-nav" aria-label="页内导航">
+      <a href="#profile">个人简介</a>
+      <a href="#publications">论文</a>
+      <a href="#projects">主持项目</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="profile" aria-labelledby="profile-heading">
+      <div class="section-head"><h2 id="profile-heading">个人简介</h2></div>
+      <div class="columns profile-grid">
+        <div class="identity">
+          <img class="portrait" src="images/jie.jpg" width="354" height="399" alt="陈洁在本科和博士阶段的照片拼图">
+          <div class="identity-text">
+            <strong>武汉大学教授</strong>
+            <p>公钥密码与格密码</p>
+            <p class="address">s080001(at)e.ntu.edu.sg</p>
+          </div>
+        </div>
+        <div class="bio">
+          <p>2008年本科毕业于苏州大学数学科学学院，2013年博士毕业于新加坡南洋理工大学数学系，导师为NTU Huaxiong Wang（IACR Fellow）和ENS/NTT Hoeteck Wee（IACR Fellow），同年9月加入华东师范大学任副教授，2015年起任教授（研究员）、博士生导师，2016年应邀在法国里昂高等师范学校（ENS de Lyon）的 LIP 实验室担任访问教授，2024年加入武汉大学任教授。</p>
+          <p>以第一兼/或通讯作者在密码学领域最具盛名的三大会议（CRYPTO、EUROCRYPT、ASIACRYPT）、IACR PKC上发表论文10多篇（其中三大会第一作者7篇），在国际密码与安全领域著名期刊Designs, Codes and Cryptography、Theoretical Computer Science、The Computer Journal、IEEE Trans等上发表论文30多篇。</p>
+          <p>主持国家自然科学基金面上项目4项，获中国密码学会创新奖、中国密码学会优秀青年奖、华东师范大学青年科学奖，央行“金融密码杯”创新赛优秀领队奖，多名学生获得上海市优秀毕业生称号/华师大优秀毕业论文等。</p>
+          <div class="english-bio" lang="en">
+            <h3>English biography</h3>
+            <p lang="en">Jie Chen is a Professor at Wuhan University, specializing in public-key cryptography and lattice-based cryptography. He earned his Ph.D. from Nanyang Technological University, Singapore, in 2013. He joined East China Normal University as an Associate Professor in 2013 and became a Full Professor in 2015. In 2016, he was invited to serve as a visiting professor at the LIP Laboratory, École Normale Supérieure de Lyon (ENS de Lyon), France. He moved to Wuhan University in 2024.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="publications" aria-labelledby="publication-heading">
+      <div class="section-head">
+        <h2 id="publication-heading">论文</h2>
+        <a href="https://dblp.org/pid/92/6289-21.html">DBLP 作者主页</a>
+      </div>
+      <div class="columns papers-layout">
+        <nav class="paper-nav" aria-label="论文分类">
+          <a href="#iacr"><span>IACR 会议</span><span class="count">15 篇</span></a>
+          <a href="#journals"><span>期刊论文</span><span class="count">17 篇</span></a>
+          <a href="#conferences"><span>其它会议</span><span class="count">10 篇</span></a>
+        </nav>
+        <div>
+          <div class="paper-group" id="iacr">
+            <h3>IACR 会议</h3>
+            <ul class="papers" role="list">
+              <li class="paper">
+                <time class="year" datetime="2025">2025</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Tightly, Adaptively Secure Proxy Re-encryption in Multi-challenge Setting</p>
+                  <p class="authors">Yunhao Ling, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Zijian Bao, Man Ho Au, Luping Wang, Haifeng Qian</p>
+                  <p class="venue"><cite>ASIACRYPT</cite> <a class="doi" href="https://doi.org/10.1007/978-981-95-5119-4_6">DOI 10.1007/978-981-95-5119-4_6</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2024">2024</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Bounded Collusion-Resistant Registered Functional Encryption for Circuits</p>
+                  <p class="authors">Yijian Zhang, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Debiao He, Yuqing Zhang</p>
+                  <p class="venue"><cite>ASIACRYPT</cite> <a class="doi" href="https://doi.org/10.1007/978-981-96-0875-1_2">DOI 10.1007/978-981-96-0875-1_2</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2024">2024</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Public-key Encryption with Keyword Search in Multi-User, Multi-Challenge Setting under Adaptive Corruptions</p>
+                  <p class="authors">Yunhao Ling, Kai Zhang, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Qiong Huang, Haifeng Qian</p>
+                  <p class="venue"><cite>PKC</cite> <a class="doi" href="https://doi.org/10.1007/978-3-031-57728-4_4">DOI 10.1007/978-3-031-57728-4_4</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2024">2024</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Registered Attribute-Based Signature</p>
+                  <p class="authors">Yijian Zhang, Jun Zhao, Ziqi Zhu, Junqing Gong<span class="role">（共同通讯作者）</span>, <strong>Jie Chen</strong><span class="role">（共同通讯作者）</span></p>
+                  <p class="venue"><cite>PKC</cite> <a class="doi" href="https://doi.org/10.1007/978-3-031-57718-5_5">DOI 10.1007/978-3-031-57718-5_5</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2023">2023</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Improved Fully Adaptive Decentralized MA-ABE for NC1 from MDDH</p>
+                  <p class="authors"><strong>Jie Chen</strong>, Qiaohan Chu, Ying Gao, Jianting Ning, Luping Wang</p>
+                  <p class="venue"><cite>ASIACRYPT</cite> <a class="doi" href="https://doi.org/10.1007/978-981-99-8733-7_1">DOI 10.1007/978-981-99-8733-7_1</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2022">2022</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Identity-Based Matchmaking Encryption from Standard Assumptions</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Yu Li, Jinming Wen, Jian Weng</p>
+                  <p class="venue"><cite>ASIACRYPT</cite> <a class="doi" href="https://doi.org/10.1007/978-3-031-22969-5_14">DOI 10.1007/978-3-031-22969-5_14</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2021">2021</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Master-Key KDM-Secure ABE via Predicate Encoding</p>
+                  <p class="authors">Shengyuan Feng, Junqing Gong<span class="role">（共同通讯作者）</span>, <strong>Jie Chen</strong><span class="role">（共同通讯作者）</span></p>
+                  <p class="venue"><cite>PKC</cite> <a class="doi" href="https://doi.org/10.1007/978-3-030-75245-3_20">DOI 10.1007/978-3-030-75245-3_20</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2018">2018</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Improved Inner-Product Encryption with Adaptive Security and Full Attribute-Hiding</p>
+                  <p class="authors"><strong>Jie Chen</strong>, Junqing Gong, Hoeteck Wee</p>
+                  <p class="venue"><cite>ASIACRYPT</cite> <a class="doi" href="https://doi.org/10.1007/978-3-030-03329-3_23">DOI 10.1007/978-3-030-03329-3_23</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2018">2018</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Unbounded ABE via Bilinear Entropy Expansion, Revisited</p>
+                  <p class="authors"><strong>Jie Chen</strong>, Junqing Gong, Lucas Kowalczyk, Hoeteck Wee</p>
+                  <p class="venue"><cite>EUROCRYPT</cite> <a class="doi" href="https://doi.org/10.1007/978-3-319-78381-9_19">DOI 10.1007/978-3-319-78381-9_19</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2017">2017</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">ABE with Tag Made Easy - Concise Framework and New Instantiations in Prime-Order Groups</p>
+                  <p class="authors"><strong>Jie Chen</strong>, Junqing Gong</p>
+                  <p class="venue"><cite>ASIACRYPT</cite> <a class="doi" href="https://doi.org/10.1007/978-3-319-70697-9_2">DOI 10.1007/978-3-319-70697-9_2</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2017">2017</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Tightly Secure IBE Under Constant-Size Master Public Key</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（共同通讯作者）</span>, Junqing Gong<span class="role">（共同通讯作者）</span>, Jian Weng<span class="role">（共同通讯作者）</span></p>
+                  <p class="venue"><cite>PKC</cite> <a class="doi" href="https://doi.org/10.1007/978-3-662-54365-8_9">DOI 10.1007/978-3-662-54365-8_9</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2016">2016</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Efficient IBE with Tight Reduction to Standard Assumption in the Multi-challenge Setting</p>
+                  <p class="authors">Junqing Gong, Xiaolei Dong<span class="role">（共同通讯作者）</span>, <strong>Jie Chen</strong><span class="role">（共同通讯作者）</span>, Zhenfu Cao<span class="role">（共同通讯作者）</span></p>
+                  <p class="venue"><cite>ASIACRYPT</cite> <a class="doi" href="https://doi.org/10.1007/978-3-662-53890-6_21">DOI 10.1007/978-3-662-53890-6_21</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2016">2016</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Extended Nested Dual System Groups, Revisited</p>
+                  <p class="authors">Junqing Gong, <strong>Jie Chen</strong><span class="role">（共同通讯作者）</span>, Xiaolei Dong, Zhenfu Cao<span class="role">（共同通讯作者）</span>, Shaohua Tang</p>
+                  <p class="venue"><cite>PKC</cite> <a href="https://eprint.iacr.org/2015/820">ePrint</a> <a class="doi" href="https://doi.org/10.1007/978-3-662-49384-7_6">DOI 10.1007/978-3-662-49384-7_6</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2015">2015</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Improved Dual System ABE in Prime-Order Groups via Predicate Encodings</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Romain Gay, Hoeteck Wee</p>
+                  <p class="venue"><cite>EUROCRYPT</cite> <a href="https://eprint.iacr.org/2015/409">ePrint</a> <a class="doi" href="https://doi.org/10.1007/978-3-662-46803-6_20">DOI 10.1007/978-3-662-46803-6_20</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2013">2013</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Fully, (Almost) Tightly Secure IBE and Dual System Groups</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Hoeteck Wee</p>
+                  <p class="venue"><cite>CRYPTO</cite> <a href="https://eprint.iacr.org/2013/803">ePrint I</a> <a href="https://eprint.iacr.org/2014/265">ePrint II</a> <a class="doi" href="https://doi.org/10.1007/978-3-642-40084-1_25">DOI 10.1007/978-3-642-40084-1_25</a></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="paper-group" id="journals">
+            <h3>期刊论文</h3>
+            <ul class="papers" role="list">
+              <li class="paper">
+                <time class="year" datetime="2026">2026</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Matchmaking encryption for NC1 circuits without obfuscation</p>
+                  <p class="authors">Ying Gao, Xinrui Yang, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Yijian Zhang, Yu Li</p>
+                  <p class="venue"><cite>Theoretical Computer Science</cite> <span class="rank">CCF B</span> <a class="doi" href="https://doi.org/10.1016/j.tcs.2026.115841">DOI 10.1016/j.tcs.2026.115841</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2026">2026</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Decentralized Multi-Authority Accurate Matchmaking Encryption Scheme for Mobile Social Networks</p>
+                  <p class="authors">Jiayun Yan, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Haifeng Qian, Jianting Ning, Debiao He</p>
+                  <p class="venue"><cite>IEEE Transactions on Mobile Computing</cite> <span class="rank">CCF A</span> <span>2025 年在线发表，2026 年正式刊出</span> <a class="doi" href="https://doi.org/10.1109/tmc.2025.3623732">DOI 10.1109/tmc.2025.3623732</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2026">2026</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">MediCrypt-DDT: Cross-domain Distributed Dynamic Threshold Attribute-based Encryption for Medical Healthcare System</p>
+                  <p class="authors">Jiayun Yan, Saisi Xiong, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Haifeng Qian</p>
+                  <p class="venue"><cite>IEEE Internet of Things Journal</cite> <span class="rank">CCF C</span> <span>2025 年在线发表，2026 年正式刊出</span> <a class="doi" href="https://doi.org/10.1109/jiot.2025.3635220">DOI 10.1109/jiot.2025.3635220</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2025">2025</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Flexible Privacy-Preserving Data Computing With Bilateral Access Control for Cloud-Assisted IoT</p>
+                  <p class="authors">Yijian Zhang, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Jianting Ning, Qiaohan Chu, Luping Wang, Guang Zhang</p>
+                  <p class="venue"><cite>IEEE Transactions on Dependable and Secure Computing</cite> <span class="rank">CCF A</span> <a href="https://www.computer.org/csdl/journal/tq/5555/01/10820104/23b1dIn2htm">出版页</a> <a class="doi" href="https://doi.org/10.1109/tdsc.2024.3525097">DOI 10.1109/tdsc.2024.3525097</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2025">2025</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">MuseME: Multi-User Secure and Efficient Matchmaking Encryption for Mobile Devices</p>
+                  <p class="authors">Jiayun Yan, Yunhao Ling, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Haifeng Qian</p>
+                  <p class="venue"><cite>IEEE Transactions on Information Forensics and Security</cite> <span class="rank">CCF A</span> <a class="doi" href="https://doi.org/10.1109/tifs.2025.3601539">DOI 10.1109/tifs.2025.3601539</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2024">2024</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Tightly secure (H)IBE in the random oracle model</p>
+                  <p class="authors">Qiaohan Chu, <strong>Jie Chen</strong><span class="role">（通讯作者）</span></p>
+                  <p class="venue"><cite>Theoretical Computer Science</cite> <span class="rank">CCF B</span> <a class="doi" href="https://doi.org/10.1016/j.tcs.2024.114674">DOI 10.1016/j.tcs.2024.114674</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2023">2023</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Verifiable Conjunctive Dynamic Searchable Symmetric Encryption With Forward and Backward Privacy</p>
+                  <p class="authors">Haitang Lu, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Jianting Ning, Kai Zhang</p>
+                  <p class="venue"><cite>The Computer Journal</cite> <span class="rank">CCF B</span> <span>2022 年在线发表，2023 年正式刊出</span> <a class="doi" href="https://doi.org/10.1093/comjnl/bxac084">DOI 10.1093/comjnl/bxac084</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2023">2023</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Secure and Practical Wildcard Searchable Encryption System Based on Inner Product</p>
+                  <p class="authors">Yu Li, Jianting Ning, <strong>Jie Chen</strong><span class="role">（通讯作者）</span></p>
+                  <p class="venue"><cite>IEEE Transactions on Services Computing</cite> <span class="rank">CCF A</span> <span>2022 年在线发表，2023 年正式刊出</span> <a class="doi" href="https://doi.org/10.1109/tsc.2022.3207750">DOI 10.1109/tsc.2022.3207750</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2022">2022</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Binary Tree Encryption with Constant-Size Public Key in the Standard Model</p>
+                  <p class="authors">Shengyuan Feng, Junqing Gong, <strong>Jie Chen</strong><span class="role">（通讯作者）</span></p>
+                  <p class="venue"><cite>The Computer Journal</cite> <span class="rank">CCF B</span> <span>2021 年在线发表，2022 年正式刊出</span> <a class="doi" href="https://doi.org/10.1093/comjnl/bxaa194">DOI 10.1093/comjnl/bxaa194</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2020">2020</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">A post-quantum hybrid encryption based on QC-LDPC codes in the multi-user setting</p>
+                  <p class="authors">Luping Wang, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Kai Zhang, Haifeng Qian</p>
+                  <p class="venue"><cite>Theoretical Computer Science</cite> <span class="rank">CCF B</span> <a class="doi" href="https://doi.org/10.1016/j.tcs.2020.06.013">DOI 10.1016/j.tcs.2020.06.013</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2019">2019</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Public key encryption with equality test via hash proof system</p>
+                  <p class="authors">Ming Zeng, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Kai Zhang, Haifeng Qian</p>
+                  <p class="venue"><cite>Theoretical Computer Science</cite> <span class="rank">CCF B</span> <a class="doi" href="https://doi.org/10.1016/j.tcs.2019.05.033">DOI 10.1016/j.tcs.2019.05.033</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2018">2018</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Leakage-resilient attribute based encryption in prime-order groups via predicate encodings</p>
+                  <p class="authors">Jie Zhang, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Junqing Gong, Aijun Ge, Chuangui Ma</p>
+                  <p class="venue"><cite>Designs, Codes and Cryptography</cite> <span class="rank">CCF B</span> <span>2017 年在线发表，2018 年正式刊出</span> <a class="doi" href="https://doi.org/10.1007/s10623-017-0399-4">DOI 10.1007/s10623-017-0399-4</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2016">2016</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Extended dual system group and shorter unbounded hierarchical identity based encryption</p>
+                  <p class="authors">Junqing Gong, Zhenfu Cao, Shaohua Tang, <strong>Jie Chen</strong><span class="role">（通讯作者）</span></p>
+                  <p class="venue"><cite>Designs, Codes and Cryptography</cite> <span class="rank">CCF B</span> <span>2015 年在线发表，2016 年正式刊出</span> <a class="doi" href="https://doi.org/10.1007/s10623-015-0117-z">DOI 10.1007/s10623-015-0117-z</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2014">2014</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Doubly Spatial Encryption from DBDH</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Hoeteck Wee</p>
+                  <p class="venue"><cite>Theoretical Computer Science</cite> <span class="rank">CCF B</span> <a href="https://eprint.iacr.org/2014/199">ePrint</a> <a class="doi" href="https://doi.org/10.1016/j.tcs.2014.06.003">DOI 10.1016/j.tcs.2014.06.003</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2014">2014</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Shorter identity-based encryption via asymmetric pairings</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Hoon Wei Lim, San Ling, Huaxiong Wang, Hoeteck Wee</p>
+                  <p class="venue"><cite>Designs, Codes and Cryptography</cite> <span class="rank">CCF B</span> <span>2013 年在线发表，2014 年正式刊出</span> <a class="doi" href="https://doi.org/10.1007/s10623-013-9834-3">DOI 10.1007/s10623-013-9834-3</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2014">2014</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Spatial encryption supporting non-monotone access structure</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Hoon Wei Lim, San Ling, Le Su, Huaxiong Wang</p>
+                  <p class="venue"><cite>Designs, Codes and Cryptography</cite> <span class="rank">CCF B</span> <span>2013 年在线发表，2014 年正式刊出</span> <a class="doi" href="https://doi.org/10.1007/s10623-013-9823-6">DOI 10.1007/s10623-013-9823-6</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2014">2014</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">The relation and transformation between hierarchical inner product encryption and spatial encryption</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Hoon Wei Lim, San Ling, Huaxiong Wang</p>
+                  <p class="venue"><cite>Designs, Codes and Cryptography</cite> <span class="rank">CCF B</span> <span>2012 年在线发表，2014 年正式刊出</span> <a href="https://eprint.iacr.org/2011/455">ePrint</a> <a class="doi" href="https://doi.org/10.1007/s10623-012-9742-y">DOI 10.1007/s10623-012-9742-y</a></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="paper-group" id="conferences">
+            <h3>其它会议</h3>
+            <ul class="papers" role="list">
+              <li class="paper">
+                <time class="year" datetime="2025">2025</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Multi-signer Locally Verifiable Aggregate Signature from (Leveled) Multilinear Maps</p>
+                  <p class="authors">Yuchen Yang, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Qiaohan Chu, Qiuyan Du, Luping Wang</p>
+                  <p class="venue"><cite>ICICS</cite> <span>论文集于 2026 年出版</span> <a class="doi" href="https://doi.org/10.1007/978-981-95-3540-8_1">DOI 10.1007/978-981-95-3540-8_1</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2024">2024</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">PPA-DCA: A Privacy-Preserving and Accountable Data Collection and Analysis Scheme Using Decentralized Multi-Client Functional Encryption</p>
+                  <p class="authors">Meixin Chen, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Guang Zhang, Qiaohan Chu</p>
+                  <p class="venue"><cite>ProvSec</cite> <span>论文集于 2025 年出版</span> <a class="doi" href="https://doi.org/10.1007/978-981-96-0954-3_7">DOI 10.1007/978-981-96-0954-3_7</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2023">2023</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">CCA-Secure Identity-Based Matchmaking Encryption from Standard Assumptions</p>
+                  <p class="authors">Shen Lin, Yu Li, <strong>Jie Chen</strong><span class="role">（通讯作者）</span></p>
+                  <p class="venue"><cite>Inscrypt</cite> <span>论文集于 2024 年出版</span> <a class="doi" href="https://doi.org/10.1007/978-981-97-0942-7_13">DOI 10.1007/978-981-97-0942-7_13</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2023">2023</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Leakage-Resilient Attribute-Based Encryption with Attribute-Hiding</p>
+                  <p class="authors">Yijian Zhang, Yunhao Ling, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Luping Wang</p>
+                  <p class="venue"><cite>ICISC</cite> <span>论文集于 2024 年出版</span> <a class="doi" href="https://doi.org/10.1007/978-981-97-1238-0_7">DOI 10.1007/978-981-97-1238-0_7</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2021">2021</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Verifiable Dynamic Searchable Symmetric Encryption with Forward Privacy in Cloud-Assisted E-Healthcare Systems</p>
+                  <p class="authors">Haitang Lu, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Kai Zhang</p>
+                  <p class="venue"><cite>ICA3PP</cite> <span>论文集于 2022 年出版</span> <a class="doi" href="https://doi.org/10.1007/978-3-030-95384-3_40">DOI 10.1007/978-3-030-95384-3_40</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2016">2016</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Non-zero Inner Product Encryption with Short Ciphertexts and Private Keys</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（共同通讯作者）</span>, Benoît Libert<span class="role">（共同通讯作者）</span>, Somindu C. Ramanna<span class="role">（共同通讯作者）</span></p>
+                  <p class="venue"><cite>SCN</cite> <a href="https://hal.inria.fr/hal-01309562">全文</a> <a class="doi" href="https://doi.org/10.1007/978-3-319-44618-9_2">DOI 10.1007/978-3-319-44618-9_2</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2016">2016</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Practical and Efficient Attribute-Based Encryption with Constant-Size Ciphertexts in Outsourced Verifiable Computation</p>
+                  <p class="authors">Kai Zhang, Junqing Gong, Shaohua Tang, <strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Xiangxue Li, Haifeng Qian, Zhenfu Cao</p>
+                  <p class="venue"><cite>AsiaCCS</cite> <a class="doi" href="https://doi.org/10.1145/2897845.2897858">DOI 10.1145/2897845.2897858</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2016">2016</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Traceable CP-ABE with Short Ciphertexts: How to Catch People Selling Decryption Devices on eBay Efficiently</p>
+                  <p class="authors">Jianting Ning, Zhenfu Cao<span class="role">（共同通讯作者）</span>, Xiaolei Dong<span class="role">（共同通讯作者）</span>, Junqing Gong, <strong>Jie Chen</strong><span class="role">（共同通讯作者）</span></p>
+                  <p class="venue"><cite>ESORICS</cite> <a class="doi" href="https://doi.org/10.1007/978-3-319-45741-3_28">DOI 10.1007/978-3-319-45741-3_28</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2014">2014</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Semi-adaptive Attribute-Based Encryption and Improved Delegation for Boolean Formula</p>
+                  <p class="authors"><strong>Jie Chen</strong><span class="role">（通讯作者）</span>, Hoeteck Wee</p>
+                  <p class="venue"><cite>SCN</cite> <a href="https://eprint.iacr.org/2014/465">ePrint</a> <a class="doi" href="https://doi.org/10.1007/978-3-319-10879-7_16">DOI 10.1007/978-3-319-10879-7_16</a></p>
+                </div>
+              </li>
+              <li class="paper">
+                <time class="year" datetime="2012">2012</time>
+                <div class="citation">
+                  <p class="paper-title" lang="en">Revocable Identity-Based Encryption from Lattices</p>
+                  <p class="authors"><strong>Jie Chen</strong>, Hoon Wei Lim, San Ling, Huaxiong Wang, Khoa Nguyen</p>
+                  <p class="venue"><cite>ACISP</cite> <a href="https://eprint.iacr.org/2011/583">ePrint</a> <a class="doi" href="https://doi.org/10.1007/978-3-642-31448-3_29">DOI 10.1007/978-3-642-31448-3_29</a></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head"><h2 id="projects-heading">主持项目</h2></div>
+      <table class="project-table" aria-labelledby="projects-heading">
+        <thead>
+          <tr><th scope="col">年份</th><th scope="col">项目名称</th><th scope="col">级别</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="year">2027–2030</td>
+            <th scope="row">结构格上容错学习问题的复杂度研究及其应用</th>
+            <td>国家自然科学基金<span class="project-type">（面上项目）</span></td>
+          </tr>
+          <tr>
+            <td class="year">2024–2027</td>
+            <th scope="row">数字经济中的公钥加密关键技术研究</th>
+            <td>国家自然科学基金<span class="project-type">（面上项目）</span></td>
+          </tr>
+          <tr>
+            <td class="year">2020–2023</td>
+            <th scope="row">面向新型网络空间实用服务需求的功能加密体制研究</th>
+            <td>国家自然科学基金<span class="project-type">（面上项目）</span></td>
+          </tr>
+          <tr>
+            <td class="year">2015–2018</td>
+            <th scope="row">基于双系统加密的可证安全技术</th>
+            <td>国家自然科学基金<span class="project-type">（面上项目）</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
